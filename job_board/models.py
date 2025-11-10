@@ -26,6 +26,9 @@ class JobPosting(models.Model):
     is_active = models.BooleanField(default=False)
     objects = models.Manager()  # Explicit declaration for linter
 
+    def __str__(self):
+        return f"{self.title} - {self.company} - Active: {self.is_active}"
+
 # makemigrations
 ## -> creates instructions telling django how the db have chnaged
 # migrate
